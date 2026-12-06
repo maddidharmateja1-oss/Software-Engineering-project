@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deskwise – Office Management System</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235A82B4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='2'/%3E%3Cpath d='M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F9FC;--surface:#fff;--ink:#334155;--muted:#7B8798;--line:#E5EAF1;--brand:#5A82B4;--brand-ink:#fff;--warn:#B0762A;--ok:#3F8A62;--bad:#C0615B;--chip:#EAF1FA;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1623;--surface:#18212F;--ink:#E8ECF3;--muted:#98A3B5;--line:#2A3547;--brand:#4DB6AC;--brand-ink:#08201F;--warn:#F0A25C;--ok:#5CCB8A;--bad:#F2877F;--chip:#1E2E33}}
+:root[data-theme="dark"]{--bg:#0F1623;--surface:#18212F;--ink:#E8ECF3;--muted:#98A3B5;--line:#2A3547;--brand:#4DB6AC;--brand-ink:#08201F;--warn:#F0A25C;--ok:#5CCB8A;--bad:#F2877F;--chip:#1E2E33}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,-apple-system,Segoe UI,sans-serif}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+nav{background:var(--chip);color:var(--ink);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh}
+
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;padding:0 10px 22px;letter-spacing:-.01em}.logo .ic{width:26px;height:26px;color:var(--brand)}
+nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--muted);padding:10px 12px;border-radius:8px;font:inherit;cursor:pointer;margin-bottom:2px}
+nav button:hover{background:color-mix(in srgb,var(--surface) 60%,transparent)}
+nav button.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(51,65,85,.08)}
+main{padding:28px 32px;max-width:1100px;width:100%}
+h1{display:flex;align-items:center;gap:12px;font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-left:4px solid #8FAFD6;border-radius:12px;padding:16px 18px}.stat:nth-child(2){border-left-color:#8CC1A5}.stat:nth-child(3){border-left-color:#E3BF86}.stat:nth-child(4){border-left-color:#E6A6A1}
+.stat b{display:block;font-size:28px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:13px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+h2{font-size:16px;margin:0 0 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:0;flex:1 1 140px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);padding:5px 10px;font-weight:500;font-size:13px}
+.btn.sm{padding:5px 10px;font-size:13px}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:13px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--chip);color:var(--brand)}
+.chip.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}.chip.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}.chip.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.col{background:var(--bg);border:1px solid var(--line);border-top:3px solid #E3BF86;border-radius:12px;padding:12px;min-height:120px}.col:nth-child(2){border-top-color:#8FAFD6}.col:nth-child(3){border-top-color:#8CC1A5}
+.col h3{margin:0 0 10px;font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.card p{margin:0 0 6px;font-weight:500}.card small{color:var(--muted);display:block;margin-bottom:8px}
+.empty{color:var(--muted);padding:6px 0}
+.hidden{display:none}.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.stat{display:flex;gap:14px;align-items:center}.tile{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#E6EEF8;color:#5A82B4;flex:none}.tile .ic{width:22px;height:22px}.tile.sm{width:38px;height:38px}.stat:nth-child(2) .tile{background:#E4F2EA;color:#3F8A62}.stat:nth-child(3) .tile{background:#FBF0DC;color:#B0762A}.stat:nth-child(4) .tile{background:#FBE7E5;color:#C0615B}.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:600;color:#334155;margin-right:10px;vertical-align:middle}
+@media (max-width:760px){
+.app{grid-template-columns:1fr}
+nav{position:sticky;height:auto;display:flex;gap:4px;overflow-x:auto;padding:10px;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{display:none}nav button{width:auto;white-space:nowrap;margin:0}
+main{padding:18px 14px}.stats{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
+.app.out{grid-template-columns:1fr}.app.out nav{display:none}.login{max-width:400px;margin:6vh auto}.err{color:var(--bad);min-height:20px;margin:0 0 10px;font-size:13px}.hint{color:var(--muted);font-size:13px;margin:14px 0 0}.who{margin:18px 0 8px;padding:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.who b{color:var(--ink)}
+@media (max-width:760px){.who{display:none}nav #lo{margin-left:auto}}
+.who,#lo{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<nav id="nav">
+<div class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></svg>Deskwise</div>
+<button data-v="overview" class="on">Overview</button>
+<button data-v="employees">Employees</button>
+<button data-v="tasks">Tasks</button>
+<button data-v="attendance">Attendance</button>
+<button data-v="leave">Leave</button>
+<div class="who" id="who"></div>
+<button id="lo">Log out</button>
+</nav>
+<main id="main"></main>
+</div>
+<script>
+var KEY="deskwise-v1",today=new Date().toISOString().slice(0,10);
+var seed={emps:[{id:10,name:"Niharika Mahankali",empId:"E110",role:"Design",dept:"Design",email:""}],
+tasks:[{id:1,title:"Renew internet contract",who:4,st:0,due:"2026-11-25"},{id:2,title:"Prepare monthly payroll",who:2,st:1,due:"2026-11-28"},{id:3,title:"Order office stationery",who:1,st:2,due:"2026-11-15"}],
+att:{},leave:[{id:1,who:3,from:"2026-12-02",to:"2026-12-04",why:"Family event",st:"Pending"}],nid:11};
+var S=fix(load()),view="overview",ME=null;try{ME=+localStorage.getItem("deskwise-me")||null}catch(e){}
+function load(){try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return JSON.parse(JSON.stringify(seed))}
+var ref=null,SYNC="wait";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(ref){ref.set({json:JSON.stringify(S)}).catch(function(){})}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function nm(id){var e=S.emps.filter(function(x){return x.id==id})[0];return e?e.name:"Unassigned"}
+function opts(){return S.emps.map(function(e){return'<option value="'+e.id+'">'+esc(e.name)+'</option>'}).join("")}
+function att(id){return (S.att[today]||{})[id]||{}}
+function fmt(t){return t?new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"–"}
+var STN=["To do","In progress","Done"];
+function render(){
+var m=document.getElementById("main"),h="";var u=cur(),app=document.querySelector(".app");app.classList.toggle("out",!u);if(!u){m.innerHTML=loginHTML();return}var w=document.getElementById("who");if(w)w.innerHTML='<b>'+esc(u.name)+'</b><br>ID '+esc(u.empId)+(SYNC==="off"?'<br><span style="color:var(--warn)">Not synced: changes stay in this browser</span>':'');
+if(view=="overview"){
+var present=S.emps.filter(function(e){return att(e.id).in}).length,open=S.tasks.filter(function(t){return t.st<2}).length,pend=S.leave.filter(function(l){return l.st=="Pending"}).length;
+h='<h1>Office overview</h1><p class="sub">'+new Date().toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</p><div class="stats"><div class="stat"><i class="tile">'+ic("employees")+'</i><div><b>'+S.emps.length+'</b><span>Employees</span></div></div><div class="stat"><i class="tile">'+ic("attendance")+'</i><div><b>'+present+'/'+S.emps.length+'</b><span>Checked in today</span></div></div><div class="stat"><i class="tile">'+ic("tasks")+'</i><div><b>'+open+'</b><span>Open tasks</span></div></div><div class="stat"><i class="tile">'+ic("leave")+'</i><div><b>'+pend+'</b><span>Leave requests waiting</span></div></div></div>';
+h+='<div class="panel"><h2>Tasks due soonest</h2>'+(S.tasks.filter(function(t){return t.st<2}).sort(function(a,b){return a.due>b.due?1:-1}).slice(0,5).map(function(t){return'<div class="row" style="margin:0;padding:8px 0;border-bottom:1px solid var(--line)"><span style="flex:3 1 200px">'+esc(t.title)+'</span><span style="flex:1 1 100px;color:var(--muted)">'+esc(nm(t.who))+'</span><span class="chip warn">'+t.due+'</span></div>'}).join("")||'<p class="empty">No open tasks. Add one in Tasks.</p>')+'</div>';
+}
+if(view=="employees"){
+h='<h1>Employees</h1><p class="sub">Keep your team directory in one place.</p><div class="panel"><h2>Add employee</h2><div class="row"><input id="en" placeholder="Full name"><input id="ei" placeholder="Employee ID (e.g. E105)"><input id="er" placeholder="Role"><input id="ed" placeholder="Department"><input id="ee" type="email" placeholder="Email"><button class="btn" onclick="addEmp()">'+ic("plus")+'Add employee</button></div></div><div class="panel"><div class="row"><input id="q" placeholder="Search by name, role or department" oninput="filt()"></div><div class="tbl"><table><thead><tr><th>Name</th><th>ID</th><th>Role</th><th>Department</th><th>Email</th><th></th></tr></thead><tbody id="eb"></tbody></table></div></div>';
+}
+if(view=="tasks"){
+h='<h1>Tasks</h1><p class="sub">Assign work and move it forward.</p><div class="panel"><h2>New task</h2><div class="row"><input id="tt" placeholder="Task title"><select id="tw">'+opts()+'</select><input id="td" type="date" value="'+today+'"><button class="btn" onclick="addTask()">'+ic("plus")+'Add task</button></div></div><div class="cols">';
+for(var s=0;s<3;s++){h+='<div class="col"><h3>'+STN[s]+'</h3>'+(S.tasks.filter(function(t){return t.st==s}).map(function(t){return'<div class="card"><p>'+esc(t.title)+'</p><small>'+esc(nm(t.who))+' · due '+t.due+'</small>'+(t.st<2?'<button class="btn sm" onclick="mv('+t.id+')">'+(t.st==0?ic("play")+"Start":ic("check")+"Mark done")+'</button> ':'')+'<button class="btn ghost" onclick="delTask('+t.id+')">'+ic("trash")+'Remove</button></div>'}).join("")||'<p class="empty">Nothing here.</p>')+'</div>'}
+h+='</div>';
+}
+if(view=="attendance"){
+h='<h1>Attendance</h1><p class="sub">Check people in and out for today.</p><div class="panel tbl"><table><thead><tr><th>Employee</th><th>In</th><th>Out</th><th>Status</th><th></th></tr></thead><tbody>'+S.emps.map(function(e){var a=att(e.id);return'<tr><td><span class="av" style="background:'+avc(e.id)+'">'+ini(e.name)+'</span>'+esc(e.name)+'</td><td>'+fmt(a.in)+'</td><td>'+fmt(a.out)+'</td><td>'+(a.out?'<span class="chip">Left</span>':a.in?'<span class="chip ok">Present</span>':'<span class="chip bad">Not in</span>')+'</td><td>'+(a.out?'':'<button class="btn sm" onclick="clk('+e.id+')">'+(a.in?ic("out")+"Check out":ic("in")+"Check in")+'</button>')+'</td></tr>'}).join("")+'</tbody></table>'+(S.emps.length?'':'<p class="empty">Add employees first.</p>')+'</div>';
+}
+if(view=="leave"){
+h='<h1>Leave requests</h1><p class="sub">Request time off and approve it.</p><div class="panel"><h2>New request</h2><div class="row"><select id="lw">'+opts()+'</select><input id="lf" type="date" value="'+today+'"><input id="lt" type="date" value="'+today+'"><input id="ly" placeholder="Reason"><button class="btn" onclick="addLeave()">'+ic("send")+'Submit request</button></div></div><div class="panel tbl"><table><thead><tr><th>Employee</th><th>From</th><th>To</th><th>Reason</th><th>Status</th><th></th></tr></thead><tbody>'+S.leave.map(function(l){return'<tr><td>'+esc(nm(l.who))+'</td><td>'+l.from+'</td><td>'+l.to+'</td><td>'+esc(l.why)+'</td><td><span class="chip '+(l.st=="Approved"?"ok":l.st=="Rejected"?"bad":"warn")+'">'+l.st+'</span></td><td>'+(l.st=="Pending"?'<button class="btn sm" onclick="dec('+l.id+',\'Approved\')">'+ic("check")+'Approve</button> <button class="btn ghost" onclick="dec('+l.id+',\'Rejected\')">'+ic("x")+'Reject</button>':'')+'</td></tr>'}).join("")+'</tbody></table>'+(S.leave.length?'':'<p class="empty">No requests yet.</p>')+'</div>';
+}
+m.innerHTML=h;var t1=m.querySelector("h1");if(t1)t1.insertAdjacentHTML("afterbegin",'<i class="tile sm">'+ic(view)+'</i>');if(view=="employees")filt();
+}
+function filt(){var q=(document.getElementById("q")||{value:""}).value.toLowerCase(),b=document.getElementById("eb");
+var r=S.emps.filter(function(e){return(e.name+e.empId+e.role+e.dept).toLowerCase().indexOf(q)>-1});
+b.innerHTML=r.map(function(e){return'<tr><td><span class="av" style="background:'+avc(e.id)+'">'+ini(e.name)+'</span>'+esc(e.name)+'</td><td>'+esc(e.empId)+'</td><td>'+esc(e.role)+'</td><td><span class="chip">'+esc(e.dept)+'</span></td><td>'+esc(e.email)+'</td><td>'+(e.id==ME?'<span class="chip">You</span>':'<button class="btn ghost" onclick="delEmp('+e.id+')">'+ic("trash")+'Remove</button>')+'</td></tr>'}).join("")||'<tr><td colspan="6" class="empty">No employees match. Add one above.</td></tr>'}
+function v(i){return document.getElementById(i).value.trim()}
+function addEmp(){if(!v("en")){document.getElementById("en").focus();return}var i=v("ei").toUpperCase()||("E"+(100+S.nid));var dup=S.emps.some(function(e){return String(e.empId).toUpperCase()==i});if(dup){var x=document.getElementById("ei");x.value="";x.placeholder="That ID is taken – use another";x.focus();return}S.emps.push({id:S.nid++,name:v("en"),empId:i,role:v("er")||"Staff",dept:v("ed")||"General",email:v("ee")});save();render()}
+function delEmp(id){if(id==ME)return;S.emps=S.emps.filter(function(e){return e.id!=id});save();render()}
+function addTask(){if(!v("tt")){document.getElementById("tt").focus();return}S.tasks.push({id:S.nid++,title:v("tt"),who:+v("tw"),st:0,due:v("td")});save();render()}
+function mv(id){S.tasks.forEach(function(t){if(t.id==id)t.st++});save();render()}
+function delTask(id){S.tasks=S.tasks.filter(function(t){return t.id!=id});save();render()}
+function clk(id){S.att[today]=S.att[today]||{};var a=S.att[today][id]=S.att[today][id]||{};if(!a.in)a.in=Date.now();else a.out=Date.now();save();render()}
+function addLeave(){S.leave.push({id:S.nid++,who:+v("lw"),from:v("lf"),to:v("lt"),why:v("ly")||"Not given",st:"Pending"});save();render()}
+function dec(id,s){S.leave.forEach(function(l){if(l.id==id)l.st=s});save();render()}
+document.getElementById("nav").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.id=="lo"){logout();return}view=b.dataset.v;[].forEach.call(this.querySelectorAll("button"),function(x){x.classList.toggle("on",x==b)});render()});
+var I={overview:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',employees:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.2.7 3.5 2.6 3.5 5.6"/>',tasks:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',attendance:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',leave:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',play:'<path d="M7 4.5v15l12-7.5z"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>','in':'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l4 4-4 4M14 12H3"/>',out:'<path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 8l4 4-4 4M20 12H9"/>'};
+function ic(n){return'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+I[n]+'</svg>'}
+var AVC=["#DCE8F6","#DDF0E6","#F8EAD2","#F6DEDC","#E9E3F5"];
+function avc(id){return AVC[id%5]}
+function fix(s){s.emps.forEach(function(e){if(!e.empId)e.empId="E"+(100+e.id)});return s}
+function cur(){return{id:0,name:"Team",empId:""}}
+function persistMe(){try{localStorage.setItem("deskwise-me",String(ME))}catch(e){}}
+function loginHTML(){var first=!S.emps.length,demo=S.emps.some(function(e){return e.name=="Asha Verma"&&e.empId=="E101"});return'<div class="login"><div class="panel"><i class="tile" style="margin-bottom:14px">'+ic("employees")+'</i><h2 style="font-size:20px">'+(first?"Create the first account":"Log in to Deskwise")+'</h2><p class="sub" style="margin-bottom:16px">'+(first?"Enter your name and choose an employee ID.":"Enter your name and employee ID.")+'</p><div class="row"><input id="ln" placeholder="Full name" autocomplete="off"><input id="li" placeholder="Employee ID (e.g. E101)" autocomplete="off"></div><p id="lerr" class="err"></p><button class="btn" onclick="doLogin()">'+ic("in")+(first?"Create account":"Log in")+'</button>'+(demo?'<p class="hint">Sample login: Asha Verma, E101</p>':'')+'</div></div>'}
+function doLogin(){var n=v("ln"),i=v("li").toUpperCase(),er=document.getElementById("lerr");if(!n||!i){er.textContent="Enter both your name and employee ID.";return}if(!S.emps.length){var id=S.nid++;S.emps.push({id:id,name:n,empId:i,role:"Admin",dept:"Admin",email:""});ME=id;persistMe();save();render();return}var f=S.emps.filter(function(e){return e.name.toLowerCase()==n.toLowerCase()&&String(e.empId).toUpperCase()==i})[0];if(!f){er.textContent="Name and ID don’t match. Check both and try again."+(SYNC!=="on"?" The shared employee list isn’t connected in this browser, so only the sample employees are available. Open the link while signed in to Claude.":"");return}ME=f.id;persistMe();render()}
+function logout(){ME=null;try{localStorage.removeItem("deskwise-me")}catch(e){}view="overview";[].forEach.call(document.querySelectorAll("#nav button[data-v]"),function(x){x.classList.toggle("on",x.dataset.v=="overview")});render()}
+function ini(n){return n.split(" ").map(function(w){return w[0]||""}).join("").slice(0,2).toUpperCase()}
+[].forEach.call(document.querySelectorAll("#nav button"),function(b){b.insertAdjacentHTML("afterbegin",ic(b.dataset.v||"out"))});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&document.activeElement&&document.activeElement.id==="li")doLogin()});
+render();
+(window.claude&&claude.use?claude.use("db"):Promise.resolve(null)).then(function(db){if(!db){SYNC="off";return}SYNC="on";ref=db.doc("app/state");var first=true;ref.onSnapshot(function(snap){if(snap.exists){var j=snap.data().json;if(j!==JSON.stringify(S)){try{S=fix(JSON.parse(j));var a=document.activeElement;if(!a||(a.tagName!=="INPUT"&&a.tagName!=="SELECT"))render()}catch(e){}}}else if(first){ref.set({json:JSON.stringify(S)}).catch(function(){})}first=false},function(){})}).catch(function(){});
+</script>
+</body>
+</html>
